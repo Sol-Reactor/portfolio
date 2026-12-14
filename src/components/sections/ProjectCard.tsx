@@ -118,7 +118,7 @@ function ProjectDetails({ project, dialogRef }: { project: Project; dialogRef: R
                 href={repo}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-11 items-center gap-2 rounded-lg border border-line-strong px-4 text-sm font-medium transition-colors duration-200 hover:bg-surface-2"
+                className="inline-flex h-11 items-center gap-2 rounded-full border border-line-strong px-5 text-sm font-medium transition-colors duration-200 hover:bg-surface-2"
               >
                 <GitHubIcon className="size-4" />
                 Source code
@@ -130,7 +130,7 @@ function ProjectDetails({ project, dialogRef }: { project: Project; dialogRef: R
                 href={live}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-11 items-center gap-2 rounded-lg bg-accent px-4 text-sm font-medium text-white transition-colors duration-200 hover:bg-accent-hover"
+                className="inline-flex h-11 items-center gap-2 rounded-full bg-accent px-5 font-display text-[0.8rem] font-bold tracking-[0.03em] text-white transition-colors duration-200 hover:bg-accent-hover"
               >
                 Live demo
                 <ArrowUpRight aria-hidden="true" className="size-4" />
@@ -200,13 +200,13 @@ export function ProjectCard({ project }: { project: Project }) {
   }, [project.slug]);
 
   return (
-    <article className="group relative flex h-full flex-col rounded-2xl border-2 border-transparent bg-surface p-3 shadow-[0_4px_10px_-2px_rgb(0_0_0/0.18)] transition-[transform,border-color,box-shadow] duration-400 ease-[cubic-bezier(0.4,0,0.2,1)] focus-within:border-accent-soft/60 hover:-translate-y-2 hover:border-accent-soft/60 hover:shadow-[0_22px_30px_-10px_rgb(0_0_0/0.35),0_0_24px_rgb(99_102_241/0.2)]">
+    <article className="group relative flex h-full flex-col rounded-2xl border-2 border-transparent bg-surface p-3 shadow-[0_4px_10px_-2px_rgb(0_0_0/0.18)] transition-[transform,border-color,box-shadow] duration-400 ease-[cubic-bezier(0.4,0,0.2,1)] focus-within:border-accent-soft/60 hover:-translate-y-2 hover:border-accent-soft/60 hover:shadow-[0_22px_30px_-10px_rgb(0_0_0/0.35),0_0_24px_rgb(var(--tint)/0.2)]">
       <div className="relative h-56 overflow-hidden rounded-xl sm:h-60">
         <ProjectVisual project={project} />
 
         <div
           onClick={(e) => e.target === e.currentTarget && setTouched((t) => !t)}
-          className={`absolute inset-0 flex items-center justify-center gap-4 bg-[#263b69]/55 transition-opacity duration-300 group-focus-within:opacity-100 group-hover:opacity-100 ${
+          className={`absolute inset-0 flex items-center justify-center gap-4 bg-[#1f1b16]/55 transition-opacity duration-300 group-focus-within:opacity-100 group-hover:opacity-100 ${
             touched ? 'opacity-100' : 'opacity-0'
           }`}
         >
@@ -232,7 +232,7 @@ export function ProjectCard({ project }: { project: Project }) {
       </div>
 
       <div className="relative px-2 pt-7 pb-2 text-center">
-        <p className="absolute -top-4 left-1/2 w-3/5 -translate-x-1/2 truncate rounded-md border border-line bg-surface-2 px-3 py-1.5 font-sans text-[11px] tracking-wider text-muted uppercase">
+        <p className="absolute -top-4 left-1/2 w-3/5 -translate-x-1/2 truncate rounded-full border border-line bg-surface-2 px-3 py-1.5 font-sans text-[11px] font-medium tracking-wider text-muted uppercase">
           {project.category}
         </p>
         <h3 className="text-lg leading-snug font-bold text-balance text-accent-soft">{project.name}</h3>
@@ -244,7 +244,7 @@ export function ProjectCard({ project }: { project: Project }) {
         <button
           type="button"
           onClick={openDetails}
-          className="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-lg bg-accent px-4 text-sm font-medium text-white transition-colors duration-200 hover:bg-accent-hover"
+          className="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-full bg-accent px-5 font-display text-[0.8rem] font-bold tracking-[0.03em] text-white transition-colors duration-200 hover:bg-accent-hover"
         >
           Read case study
           <span className="sr-only">: {project.name}</span>

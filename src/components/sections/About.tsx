@@ -2,7 +2,7 @@ import { AnimatePresence, m } from 'framer-motion';
 import { ChevronDown } from 'lucide-react';
 import { useState } from 'react';
 import { focusAreas } from '../../data/approach';
-import { Section } from '../ui/Section';
+import { Section, type SectionEntryProps } from '../ui/Section';
 import { InteractiveAboutTerminal } from './InteractiveAboutTerminal';
 
 const ease = [0.21, 0.6, 0.35, 1] as const;
@@ -14,12 +14,12 @@ const fromRight = {
   show: { opacity: 1, x: 0, transition: { duration: 0.5, ease } },
 };
 
-export function About({ index }: { index: string }) {
+export function About({ index, tone }: SectionEntryProps) {
   // Which focus row is open: hover on desktop, tap or keyboard focus elsewhere.
   const [open, setOpen] = useState<string | null>(null);
 
   return (
-    <Section id="about" index={index} eyebrow="About" title="Practical software, *built to last.*">
+    <Section id="about" index={index} tone={tone} eyebrow="About" title="Practical software, *built to last.*">
       <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr] lg:gap-20">
         <InteractiveAboutTerminal />
 
@@ -30,7 +30,7 @@ export function About({ index }: { index: string }) {
           <m.ul
             variants={stagger(0.1)}
             onMouseLeave={() => setOpen(null)}
-            className="divide-y divide-line rounded-xl border border-line bg-surface shadow-[0_2px_10px_-4px_rgb(99_102_241/0.2)]"
+            className="divide-y divide-line rounded-xl border border-line bg-surface shadow-[0_2px_10px_-4px_rgb(var(--tint)/0.2)]"
           >
             {focusAreas.map(({ label, description, icon: Icon }) => {
               const isOpen = open === label;

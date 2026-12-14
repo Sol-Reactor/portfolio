@@ -3,7 +3,7 @@ import { useEffect, useState, type ComponentType } from 'react';
 import { profile } from '../../data/profile';
 import { DevHint } from '../ui/DevHint';
 import { Reveal } from '../ui/Reveal';
-import { Section } from '../ui/Section';
+import { Section, type SectionEntryProps } from '../ui/Section';
 import { socialLinks } from '../ui/SocialLinks';
 import { ContactForm } from './ContactForm';
 
@@ -56,7 +56,7 @@ function ContactCard({
 }) {
   const external = href.startsWith('http');
   return (
-    <li className="group relative flex min-w-0 items-center gap-3 rounded-[10px] border border-line bg-surface px-4 py-3.5 shadow-sm transition duration-200 hover:border-accent-soft/40 hover:shadow-[0_4px_16px_-4px_rgb(99_102_241/0.25)]">
+    <li className="group relative flex min-w-0 items-center gap-3 rounded-[10px] border border-line bg-surface px-4 py-3.5 shadow-sm transition duration-200 hover:border-accent-soft/40 hover:shadow-[0_4px_16px_-4px_rgb(var(--tint)/0.25)]">
       <Icon className="size-5 shrink-0 text-accent-soft" />
       <a
         href={href}
@@ -74,7 +74,7 @@ function ContactCard({
 
 const display = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
 
-export function Contact({ index }: { index: string }) {
+export function Contact({ index, tone }: SectionEntryProps) {
   const others = socialLinks.filter((l) => l.label !== 'Email');
   const place = profile.location.split(',').slice(-2).join(',').trim();
 
@@ -82,6 +82,7 @@ export function Contact({ index }: { index: string }) {
     <Section
       id="contact"
       index={index}
+      tone={tone}
       eyebrow="Contact"
       centered
       title="Let's build something *meaningful.*"

@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 
 export function Tag({ children }: { children: ReactNode }) {
   return (
-    <li className="rounded-md border border-line bg-surface-2 px-2.5 py-1 font-sans text-xs text-ink/90">{children}</li>
+    <li className="rounded-full border border-line bg-surface-2 px-3 py-1 font-sans text-xs text-ink/90">{children}</li>
   );
 }
 

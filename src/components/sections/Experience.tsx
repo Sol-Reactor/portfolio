@@ -4,7 +4,7 @@ import { useRef } from 'react';
 import { education } from '../../data/education';
 import { experience } from '../../data/experience';
 import type { EducationEntry, ExperienceEntry } from '../../types';
-import { Section } from '../ui/Section';
+import { Section, type SectionEntryProps } from '../ui/Section';
 import { TagList } from '../ui/Tag';
 
 const ease = [0.21, 0.6, 0.35, 1] as const;
@@ -185,11 +185,12 @@ function EducationList({ entries }: { entries: EducationEntry[] }) {
   );
 }
 
-export function Experience({ index }: { index: string }) {
+export function Experience({ index, tone }: SectionEntryProps) {
   return (
     <Section
       id="experience"
       index={index}
+      tone={tone}
       eyebrow="Experience & Education"
       title="Where I've *worked* and studied"
       description="An internship on a platform in real use, software built for a real business, and the degree I'm completing."

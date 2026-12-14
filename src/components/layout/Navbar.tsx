@@ -37,9 +37,9 @@ export function Navbar() {
         }`}
       >
         <Container className="flex h-16 items-center justify-between gap-4">
-          <a href="#home" className="flex items-center gap-2.5 font-mono text-sm font-semibold tracking-[0.2em] text-ink">
+          <a href="#home" className="flex items-center gap-2.5 font-script text-[1.7rem] leading-none text-heading-em">
             <LogoMark className="size-8" />
-            <AnimatedLogo full={profile.name.toUpperCase()} short={profile.brand} />
+            <AnimatedLogo full={profile.name} short={profile.name.slice(0, profile.brand.length)} />
             <span className="sr-only">{profile.brand}, back to top</span>
           </a>
 
@@ -52,8 +52,8 @@ export function Navbar() {
                     <a
                       href={`#${item.id}`}
                       aria-current={isActive ? 'true' : undefined}
-                      className={`relative z-10 block rounded-lg px-3.5 py-2 text-sm transition-colors duration-200 ${
-                        isActive ? 'text-ink' : 'text-muted hover:text-ink'
+                      className={`relative z-10 block rounded-full px-3.5 py-2 text-sm font-medium transition-colors duration-200 ${
+                        isActive ? 'text-accent-soft' : 'text-muted hover:text-ink'
                       }`}
                     >
                       {item.label}
@@ -64,7 +64,7 @@ export function Navbar() {
                         layoutId="nav-pill"
                         aria-hidden="true"
                         transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                        className="absolute inset-0 rounded-lg bg-surface-2 ring-1 ring-line"
+                        className="absolute inset-0 rounded-full bg-surface-2 ring-1 ring-line"
                       />
                     )}
                   </li>
@@ -173,9 +173,9 @@ function MobileDrawer({
             className="fixed inset-y-0 right-0 z-50 flex w-[min(20rem,86vw)] flex-col border-l border-line bg-surface px-5 pt-4 pb-6 shadow-2xl lg:hidden"
           >
             <div className="flex items-center justify-between">
-              <span className="flex items-center gap-2.5 font-mono text-sm font-semibold tracking-[0.2em] text-ink">
+              <span className="flex items-center gap-2.5 font-script text-2xl leading-none text-heading-em">
                 <LogoMark className="size-7" />
-                {profile.brand}
+                {profile.name.slice(0, profile.brand.length)}
               </span>
               <button
                 type="button"

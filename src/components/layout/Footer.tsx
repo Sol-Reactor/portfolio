@@ -7,12 +7,12 @@ import { SocialLinks } from '../ui/SocialLinks';
 
 export function Footer() {
   return (
-    <footer className="border-t border-line bg-surface/40">
+    <footer className="border-t border-line bg-band-sand">
       <Container className="grid gap-10 py-12 md:grid-cols-[1.4fr_1fr_auto] md:items-start">
         <div>
-          <a href="#home" className="inline-flex items-center gap-2.5 font-mono text-sm font-semibold tracking-[0.2em] text-ink">
+          <a href="#home" className="inline-flex items-center gap-2.5 font-script text-[1.7rem] leading-none text-heading-em">
             <LogoMark className="size-8" />
-            {profile.brand}
+            {profile.name.slice(0, profile.brand.length)}
             <span className="sr-only">, back to top</span>
           </a>
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted">
@@ -42,7 +42,7 @@ export function Footer() {
           <SocialLinks className="-ml-2.5 md:-mr-2.5 md:ml-0" />
           <a
             href="#home"
-            className="inline-flex h-11 items-center gap-2 rounded-lg border border-line px-4 text-sm text-muted transition-colors duration-200 hover:border-line-strong hover:text-ink"
+            className="inline-flex h-11 items-center gap-2 rounded-full border border-line-strong px-5 text-sm font-medium text-muted transition-colors duration-200 hover:border-accent hover:text-accent-soft"
           >
             <ArrowUp className="size-4" aria-hidden="true" />
             Back to top

@@ -5,35 +5,49 @@ This file explains the intent behind them.
 
 ## Identity
 
-- **Default theme:** dark navy. A light variant is available from the navbar toggle.
-- **Logo:** `LogoMark` (an "S" with a terminal cursor on the accent square) plus the animated `SOLOMON → SOL` wordmark.
-  `public/favicon.svg` mirrors the mark.
+- **Default theme:** warm light (cream pages, sand and sage bands, gold accents). A warm espresso dark variant is
+  available from the navbar toggle and is remembered per visitor.
+- **Logo:** `LogoMark` (an "S" with a terminal cursor on a gold circle) plus a handwritten Kalam wordmark that types
+  `Solomon` and settles on `Sol`. `public/favicon.svg` mirrors the mark.
 - **Voice:** practical, precise and honest. No invented metrics, clients or titles.
 
 ## Colour tokens
 
-Palette and type follow the beimnetzewdu.com reference (Outfit, navy dark theme, indigo accents).
+Palette and type follow a warm editorial reference (Figma "Untitled", December 2026): cream pages, alternating sand
+and sage section bands, gold pill buttons, Montserrat headings with a handwritten gold accent, DM Sans body.
 
-| Token | Dark | Light | Use |
+| Token | Light | Dark | Use |
 |---|---|---|---|
-| `bg` | `#0d0f1a` | `#f5f7fa` | Page background |
-| `surface` / `surface-2` | `#161929` / `#1e2235` | `#ffffff` / `#eef0f8` | Cards, inputs, hovers, active pills |
-| `line` / `line-strong` | `#232640` / `#3d4268` | `#e5e7eb` / `#d1d5db` | Borders, timeline track |
-| `ink` / `muted` | `#eef0f8` / `#8b93b4` | `#111827` / `#5b6270` | Body and secondary text |
-| `accent` / `accent-hover` | `#1b2598` / `#151d80` | same | Buttons (white text), root nodes |
-| `accent-soft` | `#a5b4fc` | `#1b2598` | Accent text, icons, eyebrows, active markers |
-| `heading` / `heading-em` | `#eef0f8` / `#818cf8` | `#111827` / `#1b2598` | Headings and their accent words |
-| `danger` / `success` | `#ff8f85` / `#6fd59a` | `#b42318` / `#1f7a45` | Form feedback |
+| `bg` | `#fdf8f3` | `#17130f` | Page background (cream / espresso) |
+| `band-sand` / `band-sage` | `#f5efe5` / `#e5e9e6` | `#1e1914` / `#1b201c` | Section bands, set by `Section`'s `tone` |
+| `surface` / `surface-2` | `#fffdfa` / `#f5efe5` | `#201b16` / `#2a231c` | Cards, inputs, round icon badges, active pills |
+| `line` / `line-strong` | `#ece2d3` / `#d9cab3` | `#362d24` / `#54473a` | Borders, timeline track |
+| `ink` / `muted` | `#2b2620` / `#615b55` | `#f3ece2` / `#b5a998` | Body and secondary text |
+| `accent` / `accent-hover` | `#94702b` / `#7f5f22` | `#94702b` / `#85641f` | Buttons (white text), root nodes |
+| `accent-soft` | `#7a5b1d` | `#d9b56a` | Small gold text, icons, eyebrow numbers, active nav |
+| `heading` / `heading-em` | `#1f1b16` / `#a67c30` | `#f3ece2` / `#d4a853` | Headings and their handwritten accent words |
+| `danger` / `success` | `#b42318` / `#1f7a45` | `#ff8f85` / `#6fd59a` | Form feedback |
 
-`heading-em` is brightened from the reference's `#1b2598` in dark mode, which is only about 1.6:1 on navy.
-Shadow and glow tints use indigo `rgb(99 102 241)`.
+Contrast rules behind these values:
+
+- The reference gold `#b48838` carries white text at only 3.2:1, so buttons use the deeper `#94702b` (4.55:1).
+- `accent-soft` is at least 4.5:1 on cream, sand and sage, so it is safe for small text.
+- `heading-em` is for large text only (the Kalam accent words); it is at least 3:1 on every band.
+
+Shadow and glow tints use `rgb(var(--tint) / alpha)`: gold `148 112 43` in light, `212 168 83` in dark.
+The About terminal stays dark in both themes, in warm espresso tones with a gold prompt.
 
 ## Typography
 
-- **Outfit** everywhere (300–700). Geist Mono only for the About terminal and the logo wordmark.
-- Hero name `clamp(3rem, 7.5vw, 5.75rem)`, weight 700, tracking -0.045em, line-height 0.92.
-- Hero eyebrow 14px, weight 500, uppercase, tracking 0.14em. Hero role `clamp(1rem, 2.2vw, 1.3rem)`, weight 500, `accent-soft`.
-- Section titles `clamp(1.85rem, 4vw, 2.6rem)`, weight 600, tracking -0.03em. Write `*word*` in a title for the accent colour.
+- **Montserrat** (400–800) for headings, buttons and the hero name. **DM Sans** (400–700) for body text, with
+  0.01em tracking. **Kalam** (400) for the handwritten gold accent: `<em>` inside h1–h3, the hero role line and the
+  wordmark. **Geist Mono** only for the About terminal. All self-hosted from `public/fonts` (SIL Open Font License).
+- Hero name `clamp(3rem, 7.5vw, 5.5rem)`, weight 700, tracking -0.035em, line-height 0.95.
+- Hero role line in Kalam `clamp(1.75rem, 3.8vw, 2.6rem)`, `heading-em`.
+- Hero eyebrow 14px, weight 500, uppercase, tracking 0.14em, `muted`.
+- Section titles `clamp(1.85rem, 4vw, 2.6rem)`, Montserrat 600, tracking -0.02em. Write `*word*` in a title for the
+  handwritten accent; Kalam is set at 1.18em so it matches the Montserrat cap height.
+- Section eyebrows: gold number, a short gold rule, then the label in `muted` uppercase.
 - Body 16px with line-height about 1.7. Experience roles `clamp(1.05rem, 2.2vw, 1.3rem)`, company 12px bold uppercase.
 
 ## Components and patterns
@@ -45,7 +59,12 @@ Shadow and glow tints use indigo `rgb(99 102 241)`.
 - **Experience:** vertical timeline with a scroll-filled track. Only a current role pulses.
 - **Contact:** introduction and method cards on the left, a validated form on the right. The form delivers through
   `VITE_CONTACT_ENDPOINT` when set, otherwise it hands off to the email app and says so.
-- **Cards:** 12–16px radius, 1px `line` border, soft tinted shadow, small lift on hover.
+- **Cards:** 12–16px radius, 1px `line` border, soft gold-tinted shadow, small lift on hover.
+- **Buttons:** fully rounded pills in Montserrat bold with 0.03em tracking. Primary is `accent` with white text;
+  secondary is a gold outline. Tags, filter chips and category labels are pills too.
+- **Section bands:** `App` cycles `tone` through sand, plain, sage, plain so neighbouring sections read as separate
+  strips without border lines. The footer sits on sand.
+- **Icon badges:** round `surface-2` or `band-sand` circles behind icons (hero stack, orbit tools, Approach).
 
 ## Motion
 

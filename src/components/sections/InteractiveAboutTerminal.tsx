@@ -35,11 +35,11 @@ const appear = {
 
 /** Thin block cursor; blinks with the theme's step animation (no fading or glow). */
 function Cursor() {
-  return <span aria-hidden="true" className="ml-0.5 inline-block h-[1.1em] w-[0.55em] translate-y-[0.2em] animate-blink bg-[#a5b4fc]" />;
+  return <span aria-hidden="true" className="ml-0.5 inline-block h-[1.1em] w-[0.55em] translate-y-[0.2em] animate-blink bg-[#e0bd72]" />;
 }
 
 const controlBtn =
-  'inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-md px-2 text-xs text-[#a8a8a8] transition-colors duration-200 hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-[#a5b4fc]';
+  'inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-md px-2 text-xs text-[#a8a8a8] transition-colors duration-200 hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-[#e0bd72]';
 
 /**
  * About-me told as a VS Code-style terminal conversation. Purely visual storytelling:
@@ -132,17 +132,17 @@ export function InteractiveAboutTerminal() {
             initial={{ opacity: 0, y: 12, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 0.45, ease }}
-            className="overflow-hidden rounded-xl border border-[#232640] bg-[#11131f] font-mono shadow-[0_18px_40px_-20px_rgb(0_0_0/0.55)]"
+            className="overflow-hidden rounded-xl border border-[#3a3128] bg-[#1a1612] font-mono shadow-[0_18px_40px_-20px_rgb(0_0_0/0.55)]"
           >
             {/* Header: window dots, label and controls. */}
-            <div className="flex items-center gap-3 border-b border-[#232640] bg-[#161929] px-3 py-1.5 sm:px-4">
+            <div className="flex items-center gap-3 border-b border-[#3a3128] bg-[#221c17] px-3 py-1.5 sm:px-4">
               <div aria-hidden="true" className="flex gap-1.5">
                 <span className="size-2.5 rounded-full bg-[#ff5f57]/80" />
                 <span className="size-2.5 rounded-full bg-[#febc2e]/80" />
                 <span className="size-2.5 rounded-full bg-[#28c840]/80" />
               </div>
               <p className="flex min-w-0 flex-1 items-center gap-1.5 truncate text-xs text-[#a8a8a8]">
-                <SquareTerminal aria-hidden="true" className="size-3.5 shrink-0 text-[#a5b4fc]" />
+                <SquareTerminal aria-hidden="true" className="size-3.5 shrink-0 text-[#e0bd72]" />
                 <span className="truncate">{convo.title}</span>
               </p>
               <div className="flex shrink-0 items-center gap-0.5">
@@ -187,12 +187,12 @@ export function InteractiveAboutTerminal() {
                 const text = textOf(i);
                 return step.kind === 'question' ? (
                   <m.p key={i} {...appear} className="break-words text-[#f0f0f0]">
-                    <span className="mr-2 text-[#a5b4fc]">{convo.asker}:</span>
+                    <span className="mr-2 text-[#e0bd72]">{convo.asker}:</span>
                     {text}
                     {cursorAt === i && <Cursor />}
                   </m.p>
                 ) : (
-                  <m.p key={i} {...appear} className="border-l-2 border-[#a5b4fc]/40 pl-3 break-words text-[#c8c8c8]">
+                  <m.p key={i} {...appear} className="border-l-2 border-[#e0bd72]/40 pl-3 break-words text-[#c8c8c8]">
                     <span className="mr-2 font-semibold text-[#f0f0f0]">{convo.answerer}:</span>
                     {text}
                     {cursorAt === i && <Cursor />}
