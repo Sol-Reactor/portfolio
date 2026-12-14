@@ -8,7 +8,7 @@ import { Container } from '../../ui/Container';
 import { ResumeButton } from '../../ui/ResumeButton';
 import { SkillIcon } from '../../ui/SkillIcon';
 import { SocialLinks } from '../../ui/SocialLinks';
-import { HeroPhoto } from './HeroPhoto';
+import { HeroBackdrop, HeroPhoto } from './HeroPhoto';
 import { TypingRoles } from './TypingRoles';
 
 const ease = [0.21, 0.6, 0.35, 1] as const;
@@ -22,36 +22,30 @@ const pick = (names: string[]) => names.map((n) => allSkills.find((s) => s.name 
 const heroStack = pick(profile.heroStack);
 // The current role (if any) is shown above the name, so recruiters see it first.
 const currentRole = experience.find((e) => e.current);
-const orbit = pick(profile.heroOrbit).slice(0, 4);
+// Extra tools shown after the core stack on large screens, where the portrait takes the right side.
+const moreTools = pick(profile.heroOrbit).slice(0, 4);
 
-// Round badges beside the photo: varied sizes and offsets so the column feels composed, not gridded.
-const orbitStyle = [
-  'size-24 xl:size-28',
-  'size-14 ml-8 xl:size-16',
-  'size-28 xl:size-32',
-  'size-18 ml-4 xl:size-20',
-];
+const iconBadge =
+  'grid size-11 place-items-center rounded-full bg-surface-2 transition duration-200 hover:-translate-y-1 hover:shadow-[0_8px_18px_-8px_rgb(var(--tint)/0.5)]';
 
 export function Hero() {
   return (
     <section
       id="home"
       aria-labelledby="hero-heading"
-      className="relative isolate flex min-h-svh items-center overflow-hidden pt-28 pb-24 lg:pt-24"
+      className="relative isolate flex min-h-svh items-center overflow-hidden bg-bg pt-28 pb-24 lg:pt-24"
     >
-      {/* Background: a warm sand wash behind the portrait side, plus one soft gold glow behind the text. */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-y-0 right-0 -z-10 hidden w-[42%] bg-gradient-to-l from-band-sand via-band-sand/70 to-transparent lg:block"
-      />
+      {/* Large screens: the portrait fills the right side and fades into the page, as in the design reference. */}
+      <HeroBackdrop />
+      {/* One soft gold glow behind the text. */}
       <div
         aria-hidden="true"
         className="absolute top-1/3 left-1/4 -z-10 h-[420px] w-[620px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/10 blur-3xl"
       />
 
-      <Container className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,21rem)_auto] lg:gap-10 xl:gap-14">
+      <Container className="grid items-center gap-12">
         {/* Who I am, what I build, where to go next. */}
-        <m.div initial="hidden" animate="show" transition={{ staggerChildren: 0.08 }} className="min-w-0">
+        <m.div initial="hidden" animate="show" transition={{ staggerChildren: 0.08 }} className="min-w-0 lg:max-w-[34rem]">
           {currentRole && (
             <m.p variants={rise} className="mb-5">
               <a
@@ -108,19 +102,25 @@ export function Hero() {
             {heroStack.length > 0 && (
               <ul aria-label="Core stack" className="flex items-center gap-2.5">
                 {heroStack.map((s) => (
-                  <li
-                    key={s.name}
-                    title={s.name}
-                    className="grid size-11 place-items-center rounded-full bg-surface-2 transition duration-200 hover:-translate-y-1 hover:shadow-[0_8px_18px_-8px_rgb(var(--tint)/0.5)]"
-                  >
+                  <li key={s.name} title={s.name} className={iconBadge}>
                     <SkillIcon icon={s.icon} color={s.color} className="size-6" />
                     <span className="sr-only">{s.name}</span>
                   </li>
                 ))}
               </ul>
             )}
-            {/* The left side rail carries these on wide screens. */}
-            <span aria-hidden="true" className="hidden h-6 w-px bg-line sm:block xl:hidden" />
+            {moreTools.length > 0 && (
+              <ul aria-label="More tools I use" className="hidden items-center gap-2.5 lg:flex">
+                {moreTools.map((s) => (
+                  <li key={s.name} title={s.name} className={iconBadge}>
+                    <SkillIcon icon={s.icon} color={s.color} className="size-6" />
+                    <span className="sr-only">{s.name}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+            {/* The left side rail carries these on wide screens; from lg they wrap onto their own row, so no divider. */}
+            <span aria-hidden="true" className="hidden h-6 w-px bg-line sm:block lg:hidden" />
             <SocialLinks className="-ml-2.5 sm:ml-0 xl:hidden" />
           </m.div>
         </m.div>
@@ -129,37 +129,10 @@ export function Hero() {
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.25, ease }}
-          className="min-w-0 lg:self-end"
+          className="min-w-0 lg:hidden"
         >
           <HeroPhoto />
         </m.div>
-
-        {orbit.length > 0 && (
-          <m.ul
-            aria-label="More tools I use"
-            initial="hidden"
-            animate="show"
-            variants={{ hidden: {}, show: { transition: { staggerChildren: 0.12, delayChildren: 0.5 } } }}
-            className="hidden h-full flex-col justify-evenly gap-4 lg:flex"
-          >
-            {orbit.map((s, i) => (
-              <m.li
-                key={s.name}
-                variants={{ hidden: { opacity: 0, scale: 0.6 }, show: { opacity: 1, scale: 1, transition: { duration: 0.5, ease } } }}
-                title={s.name}
-                className={orbitStyle[i]}
-              >
-                <span
-                  className="grid size-full animate-float place-items-center rounded-full border border-line bg-surface-2 shadow-[0_10px_24px_-12px_rgb(var(--tint)/0.45)]"
-                  style={{ animationDelay: `${i * -1.4}s` }}
-                >
-                  <SkillIcon icon={s.icon} color={s.color} className="size-[45%]" />
-                  <span className="sr-only">{s.name}</span>
-                </span>
-              </m.li>
-            ))}
-          </m.ul>
-        )}
       </Container>
 
       {/* Scroll cue: a mouse outline with a moving wheel. */}
