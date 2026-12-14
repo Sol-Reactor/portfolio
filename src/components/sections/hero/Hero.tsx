@@ -37,12 +37,6 @@ export function Hero() {
     >
       {/* Large screens: the portrait fills the right side and fades into the page, as in the design reference. */}
       <HeroBackdrop />
-      {/* One soft gold glow behind the text. */}
-      <div
-        aria-hidden="true"
-        className="absolute top-1/3 left-1/4 -z-10 h-[420px] w-[620px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/10 blur-3xl"
-      />
-
       <Container className="grid items-center gap-12">
         {/* Who I am, what I build, where to go next. */}
         <m.div initial="hidden" animate="show" transition={{ staggerChildren: 0.08 }} className="min-w-0 lg:max-w-[34rem]">

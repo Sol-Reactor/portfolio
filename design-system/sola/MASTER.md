@@ -20,13 +20,17 @@ and sage section bands, gold pill buttons, Montserrat headings with a handwritte
 |---|---|---|---|
 | `bg` | `#fdf8f3` | `#17130f` | Page background (cream / espresso) |
 | `band-sand` / `band-sage` | `#f5efe5` / `#e5e9e6` | `#1e1914` / `#1b201c` | Section bands, set by `Section`'s `tone` |
-| `surface` / `surface-2` | `#fffdfa` / `#f5efe5` | `#201b16` / `#2a231c` | Cards, inputs, round icon badges, active pills |
+| `band-footer` | `#f5f0e8` | `#1c1713` | Footer |
+| `surface` / `surface-2` | `#fffdfa` / `#f5ecdf` | `#201b16` / `#2a231c` | Cards, inputs, round icon badges, active pills |
 | `line` / `line-strong` | `#ece2d3` / `#d9cab3` | `#362d24` / `#54473a` | Borders, timeline track |
 | `ink` / `muted` | `#2b2620` / `#615b55` | `#f3ece2` / `#b5a998` | Body and secondary text |
 | `accent` / `accent-hover` | `#94702b` / `#7f5f22` | `#94702b` / `#85641f` | Buttons (white text), root nodes |
 | `accent-soft` | `#7a5b1d` | `#d9b56a` | Small gold text, icons, eyebrow numbers, active nav |
 | `heading` / `heading-em` | `#1f1b16` / `#a67c30` | `#f3ece2` / `#d4a853` | Headings and their handwritten accent words |
 | `danger` / `success` | `#b42318` / `#1f7a45` | `#ff8f85` / `#6fd59a` | Form feedback |
+
+The light background values (`bg`, `band-sand`, `band-sage`, `band-footer`, `surface`, `surface-2`) are the exact
+fills of the design reference's page, section bands, footer, cards and icon circles.
 
 Contrast rules behind these values:
 
@@ -52,7 +56,8 @@ The About terminal stays dark in both themes, in warm espresso tones with a gold
 
 ## Components and patterns
 
-- **Navbar:** fixed, blurs once scrolled, with a shared sliding pill (`layoutId="nav-pill"`) for the active section.
+- **Navbar:** fixed, a solid `bg` strip like the reference's header (a border appears once scrolled), with a shared
+  sliding pill (`layoutId="nav-pill"`) for the active section.
   Below `lg` it becomes a right-side drawer (focus trapped, Esc to close, scroll locked).
 - **Side rails (`xl` and up only):** socials on the left, section dots on the right. They are mouse shortcuts,
   hidden from screen readers and Tab, so the navbar stays the single primary navigation.
@@ -62,8 +67,9 @@ The About terminal stays dark in both themes, in warm espresso tones with a gold
 - **Cards:** 12–16px radius, 1px `line` border, soft gold-tinted shadow, small lift on hover.
 - **Buttons:** fully rounded pills in Montserrat bold with 0.03em tracking. Primary is `accent` with white text;
   secondary is a gold outline. Tags, filter chips and category labels are pills too.
-- **Section bands:** `App` cycles `tone` through sand, plain, sage, plain so neighbouring sections read as separate
-  strips without border lines. The footer sits on sand.
+- **Section bands:** `App` cycles `tone` through plain, sand, plain, sage, the reference's order after its hero, so
+  neighbouring sections read as separate strips without border lines. The hero is plain cream with no glow; the
+  footer sits on `band-footer`.
 - **Icon badges:** round `surface-2` or `band-sand` circles behind icons (hero tool row, Approach).
 - **Hero portrait:** from `lg` up, `HeroBackdrop` fills the right 45% of the hero (max 680px), top to bottom, and
   fades into the page on its left and bottom edges, like the reference. Below `lg`, `HeroPhoto` shows it under the

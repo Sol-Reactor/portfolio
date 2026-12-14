@@ -32,8 +32,8 @@ export function Navbar() {
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-40 border-b transition-colors duration-300 ${
-          scrolled ? 'border-line bg-bg/80 backdrop-blur-md' : 'border-transparent'
+        className={`fixed inset-x-0 top-0 z-40 border-b bg-bg transition-colors duration-300 ${
+          scrolled ? 'border-line' : 'border-transparent'
         }`}
       >
         <Container className="flex h-16 items-center justify-between gap-4">
