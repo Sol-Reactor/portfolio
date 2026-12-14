@@ -29,7 +29,7 @@ export function AnimatedLogo({ full, short }: { full: string; short: string }) {
   return (
     <span aria-hidden="true" className="inline-flex items-center">
       {full.slice(0, count)}
-      <span className={`ml-0.5 h-4 w-[2px] bg-accent ${done ? 'opacity-0' : 'animate-blink'}`} />
+      <span className={`ml-0.5 h-5 w-[2px] bg-heading-em ${done ? 'opacity-0' : 'animate-blink'}`} />
     </span>
   );
 }

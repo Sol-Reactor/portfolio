@@ -140,7 +140,7 @@ export function ContactForm() {
           <button
             type="button"
             onClick={() => setStatus('idle')}
-            className="inline-flex h-11 cursor-pointer items-center rounded-lg border border-line-strong px-4 text-sm font-medium transition-colors hover:bg-surface-2"
+            className="inline-flex h-11 cursor-pointer items-center rounded-full border border-line-strong px-5 text-sm font-medium transition-colors hover:bg-surface-2"
           >
             {sent ? 'Send another message' : 'Back to the form'}
           </button>
@@ -222,7 +222,7 @@ export function ContactForm() {
         <button
           type="submit"
           disabled={sending}
-          className="group inline-flex h-12 min-w-48 cursor-pointer items-center justify-center gap-2 rounded-[10px] bg-accent px-8 text-[0.95rem] font-medium text-white transition duration-200 hover:-translate-y-0.5 hover:bg-accent-hover hover:shadow-[0_8px_22px_-6px_rgb(99_102_241/0.55)] active:translate-y-0 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-65 disabled:hover:translate-y-0 disabled:hover:shadow-none"
+          className="group inline-flex h-12 min-w-48 cursor-pointer items-center justify-center gap-2 rounded-full bg-accent px-8 font-display text-[0.9rem] font-bold tracking-[0.03em] text-white transition duration-200 hover:-translate-y-0.5 hover:bg-accent-hover hover:shadow-[0_8px_22px_-6px_rgb(var(--tint)/0.55)] active:translate-y-0 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-65 disabled:hover:translate-y-0 disabled:hover:shadow-none"
         >
           {sending ? (
             <>

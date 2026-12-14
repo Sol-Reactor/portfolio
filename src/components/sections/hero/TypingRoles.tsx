@@ -49,7 +49,7 @@ export function TypingRoles({ roles }: { roles: string[] }) {
       <span className="sr-only">{roles.join(', ')}</span>
       <span aria-hidden="true" className="inline-flex min-h-[1.5em] items-center">
         {text}
-        <span className="ml-1 inline-block h-[1.1em] w-[2px] animate-blink bg-accent-soft" />
+        <span className="ml-1 inline-block h-[0.9em] w-[2px] animate-blink bg-heading-em" />
       </span>
     </>
   );

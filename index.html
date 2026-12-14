@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0d0f1a" />
+    <meta name="theme-color" content="#fdf8f3" />
     <title>Solomon (SOL) — Full-Stack Developer</title>
     <meta
       name="description"
@@ -20,7 +20,7 @@
     />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Solomon, Full-Stack Developer, shown beside a portrait on a navy background" />
+    <meta property="og:image:alt" content="Solomon, Full-Stack Developer, shown beside a portrait on a warm cream background" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Solomon (SOL) — Full-Stack Developer" />
     <meta
@@ -29,14 +29,18 @@
     />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <!-- Fonts are self-hosted (see src/index.css); preload the one every visitor needs first. -->
-    <link rel="preload" href="/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
     <script>
-      // Dark is the default; apply a saved "light" choice before first paint so nothing flashes.
-      var light = false;
+      // Light (cream) is the default; apply a saved "dark" choice before first paint so nothing flashes.
+      var dark = false;
       try {
-        light = localStorage.getItem('theme') === 'light';
+        dark = localStorage.getItem('theme') === 'dark';
       } catch (e) {}
-      if (!light) document.documentElement.classList.add('dark');
+      if (dark) {
+        document.documentElement.classList.add('dark');
+        document.querySelector('meta[name="theme-color"]').setAttribute('content', '#17130f');
+      }
     </script>
   </head>
   <body>

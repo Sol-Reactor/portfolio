@@ -39,14 +39,14 @@ export function Hero() {
       aria-labelledby="hero-heading"
       className="relative isolate flex min-h-svh items-center overflow-hidden pt-28 pb-24 lg:pt-24"
     >
-      {/* Background: a faint grid fading from the top (light theme), plus one soft accent glow. */}
+      {/* Background: a warm sand wash behind the portrait side, plus one soft gold glow behind the text. */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_70%_60%_at_50%_0%,black,transparent)] bg-[linear-gradient(to_right,var(--color-line)_1px,transparent_1px),linear-gradient(to_bottom,var(--color-line)_1px,transparent_1px)] bg-[size:56px_56px] opacity-50 dark:hidden"
+        className="absolute inset-y-0 right-0 -z-10 hidden w-[42%] bg-gradient-to-l from-band-sand via-band-sand/70 to-transparent lg:block"
       />
       <div
         aria-hidden="true"
-        className="absolute top-1/3 left-1/4 -z-10 h-[420px] w-[620px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/12 blur-3xl"
+        className="absolute top-1/3 left-1/4 -z-10 h-[420px] w-[620px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/10 blur-3xl"
       />
 
       <Container className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,21rem)_auto] lg:gap-10 xl:gap-14">
@@ -67,26 +67,30 @@ export function Hero() {
               </a>
             </m.p>
           )}
-          <m.p variants={rise} className="text-sm font-medium tracking-[0.14em] text-accent-soft uppercase">
+          <m.p variants={rise} className="text-sm font-medium tracking-[0.14em] text-muted uppercase">
             Hello, I'm
           </m.p>
           <m.h1
             id="hero-heading"
             variants={rise}
-            className="mt-3 text-[clamp(3rem,7.5vw,5.75rem)] leading-[0.92] font-bold tracking-[-0.045em]"
+            className="mt-3 text-[clamp(3rem,7.5vw,5.5rem)] leading-[0.95] font-bold tracking-[-0.035em]"
           >
             {profile.name}
-            <span className="text-accent-soft">.</span>
+            <span className="text-heading-em">.</span>
           </m.h1>
-          <m.p variants={rise} className="mt-4 text-[clamp(1rem,2.2vw,1.3rem)] font-medium tracking-[0.01em] text-accent-soft">
+          {/* Handwritten gold line, the reference's signature: Kalam reads small, so it is sized up. */}
+          <m.p
+            variants={rise}
+            className="mt-3 font-script text-[clamp(1.75rem,3.8vw,2.6rem)] leading-tight tracking-[-0.02em] text-heading-em"
+          >
             <TypingRoles roles={profile.roles} />
           </m.p>
-          <m.p variants={rise} className="mt-5 max-w-[46ch] text-base leading-[1.72] text-muted text-pretty">
+          <m.p variants={rise} className="mt-5 max-w-[46ch] text-[1.05rem] leading-[1.72] font-medium text-muted text-pretty">
             {profile.intro}
           </m.p>
 
           <m.div variants={rise} className="mt-8 flex flex-wrap items-center gap-3">
-            <ButtonLink href="#projects" className="hover:-translate-y-0.5 hover:shadow-[0_10px_24px_-10px_rgb(99_102_241/0.7)]">
+            <ButtonLink href="#projects" className="hover:-translate-y-0.5 hover:shadow-[0_10px_24px_-10px_rgb(var(--tint)/0.7)]">
               Explore My Work
               <ArrowRight aria-hidden="true" className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
             </ButtonLink>
@@ -107,7 +111,7 @@ export function Hero() {
                   <li
                     key={s.name}
                     title={s.name}
-                    className="grid size-11 place-items-center rounded-xl border border-line bg-surface shadow-sm transition duration-200 hover:-translate-y-1 hover:border-line-strong hover:shadow-md"
+                    className="grid size-11 place-items-center rounded-full bg-surface-2 transition duration-200 hover:-translate-y-1 hover:shadow-[0_8px_18px_-8px_rgb(var(--tint)/0.5)]"
                   >
                     <SkillIcon icon={s.icon} color={s.color} className="size-6" />
                     <span className="sr-only">{s.name}</span>
@@ -146,7 +150,7 @@ export function Hero() {
                 className={orbitStyle[i]}
               >
                 <span
-                  className="grid size-full animate-float place-items-center rounded-full border border-line bg-surface shadow-[0_8px_24px_-12px_rgb(0_0_0/0.5)]"
+                  className="grid size-full animate-float place-items-center rounded-full border border-line bg-surface-2 shadow-[0_10px_24px_-12px_rgb(var(--tint)/0.45)]"
                   style={{ animationDelay: `${i * -1.4}s` }}
                 >
                   <SkillIcon icon={s.icon} color={s.color} className="size-[45%]" />

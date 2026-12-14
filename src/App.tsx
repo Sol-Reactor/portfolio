@@ -9,6 +9,7 @@ import { Experience } from './components/sections/Experience';
 import { Hero } from './components/sections/hero/Hero';
 import { Projects } from './components/sections/Projects';
 import { Skills } from './components/sections/Skills';
+import type { SectionTone } from './components/ui/Section';
 import { showExperience } from './data/navigation';
 
 /**
@@ -23,6 +24,9 @@ const sections = [
   { id: 'approach', Component: Approach },
   { id: 'contact', Component: Contact },
 ];
+
+/** Background bands cycle so neighbouring sections read as separate strips (cream, sand, sage). */
+const tones: SectionTone[] = ['sand', 'plain', 'sage', 'plain'];
 
 export function App() {
   return (
@@ -40,7 +44,7 @@ export function App() {
         <main id="main" tabIndex={-1} className="outline-none">
           <Hero />
           {sections.map(({ id, Component }, i) => (
-            <Component key={id} index={String(i + 1).padStart(2, '0')} />
+            <Component key={id} index={String(i + 1).padStart(2, '0')} tone={tones[i % tones.length]} />
           ))}
         </main>
         <Footer />

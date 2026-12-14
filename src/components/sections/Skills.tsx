@@ -1,7 +1,7 @@
 import { m } from 'framer-motion';
 import { skillCategories } from '../../data/skills';
 import type { Skill, SkillCategory } from '../../types';
-import { Section } from '../ui/Section';
+import { Section, type SectionEntryProps } from '../ui/Section';
 import { SkillIcon } from '../ui/SkillIcon';
 
 const ease = [0.21, 0.6, 0.35, 1] as const;
@@ -28,7 +28,7 @@ function RootNode({ title, description, icon: Icon }: Pick<SkillCategory, 'title
     <m.div
       variants={pop}
       custom={0}
-      className="relative z-10 max-w-sm rounded-2xl bg-accent px-5 py-4 text-white shadow-[0_10px_24px_-10px_rgb(99_102_241/0.6)] lg:text-center"
+      className="relative z-10 max-w-sm rounded-2xl bg-accent px-5 py-4 text-white shadow-[0_10px_24px_-10px_rgb(var(--tint)/0.6)] lg:text-center"
     >
       <h3 className="inline-flex items-center gap-2.5 font-display text-xl font-bold text-white">
         <Icon aria-hidden="true" className="size-5" />
@@ -45,7 +45,7 @@ function SkillNode({ skill, delay }: { skill: Skill; delay: number }) {
       variants={pop}
       custom={delay}
       whileHover={{ y: -4, transition: { duration: 0.2 } }}
-      className="relative z-10 inline-flex cursor-default items-center gap-2 rounded-full border border-line bg-surface px-3.5 py-1.5 font-sans text-[13px] whitespace-nowrap text-ink shadow-[0_2px_8px_-2px_rgb(99_102_241/0.18)] transition-[color,border-color,box-shadow] duration-200 hover:border-accent/50 hover:text-accent-soft hover:shadow-[0_10px_24px_-8px_rgb(99_102_241/0.45)]"
+      className="relative z-10 inline-flex cursor-default items-center gap-2 rounded-full border border-line bg-surface px-3.5 py-1.5 font-sans text-[13px] whitespace-nowrap text-ink shadow-[0_2px_8px_-2px_rgb(var(--tint)/0.18)] transition-[color,border-color,box-shadow] duration-200 hover:border-accent/50 hover:text-accent-soft hover:shadow-[0_10px_24px_-8px_rgb(var(--tint)/0.45)]"
     >
       <SkillIcon icon={skill.icon} color={skill.color} />
       {skill.name}
@@ -110,11 +110,12 @@ function SkillTree({ title, description, icon, skills }: SkillCategory) {
   );
 }
 
-export function Skills({ index }: { index: string }) {
+export function Skills({ index, tone }: SectionEntryProps) {
   return (
     <Section
       id="skills"
       index={index}
+      tone={tone}
       eyebrow="Skills"
       title="Technical *toolkit*"
       description="The languages, frameworks and tools I build with, branching out from where they sit in the stack."

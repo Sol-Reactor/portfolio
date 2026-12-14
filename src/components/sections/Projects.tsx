@@ -3,7 +3,7 @@ import { ArrowRight } from 'lucide-react';
 import { useState } from 'react';
 import { projects } from '../../data/projects';
 import { DevHint } from '../ui/DevHint';
-import { Section } from '../ui/Section';
+import { Section, type SectionEntryProps } from '../ui/Section';
 import { ProjectCard } from './ProjectCard';
 
 const ALL = 'All';
@@ -30,7 +30,7 @@ function buildFilters(): string[] {
 }
 const filters = buildFilters();
 
-export function Projects({ index }: { index: string }) {
+export function Projects({ index, tone }: SectionEntryProps) {
   const [active, setActive] = useState(ALL);
   const [showAll, setShowAll] = useState(false);
 
@@ -41,6 +41,7 @@ export function Projects({ index }: { index: string }) {
     <Section
       id="projects"
       index={index}
+      tone={tone}
       eyebrow="Projects"
       title="Featured *work*"
       description="Real projects I designed and built end to end, starting with a system a real business uses. Open any case study for the problem, my role and the key engineering decisions."
@@ -58,7 +59,7 @@ export function Projects({ index }: { index: string }) {
                   setActive(f);
                   setShowAll(false);
                 }}
-                className={`relative isolate h-10 cursor-pointer rounded-lg px-4 text-sm font-semibold transition-colors duration-300 ${
+                className={`relative isolate h-10 cursor-pointer rounded-full px-5 text-sm font-semibold transition-colors duration-300 ${
                   isActive ? 'text-white' : 'bg-surface text-muted hover:bg-accent/10 hover:text-accent-soft'
                 }`}
               >
@@ -67,7 +68,7 @@ export function Projects({ index }: { index: string }) {
                     layoutId="project-filter"
                     aria-hidden="true"
                     transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                    className="absolute inset-0 -z-10 rounded-lg bg-accent shadow-[0_6px_18px_-4px_rgb(99_102_241/0.5)]"
+                    className="absolute inset-0 -z-10 rounded-full bg-accent shadow-[0_6px_18px_-4px_rgb(var(--tint)/0.5)]"
                   />
                 )}
                 {f}
@@ -112,7 +113,7 @@ export function Projects({ index }: { index: string }) {
             {/* The square grows into a full-width bar on hover, carrying the arrow along. */}
             <span
               aria-hidden="true"
-              className="absolute inset-y-0 left-0 w-10 rounded-md bg-accent transition-[width] duration-500 ease-[cubic-bezier(0.65,0,0.076,1)] group-hover:w-full"
+              className="absolute inset-y-0 left-0 w-10 rounded-full bg-accent transition-[width] duration-500 ease-[cubic-bezier(0.65,0,0.076,1)] group-hover:w-full"
             />
             <ArrowRight
               aria-hidden="true"

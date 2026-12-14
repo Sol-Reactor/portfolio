@@ -1,12 +1,13 @@
 import { principles } from '../../data/approach';
 import { Reveal } from '../ui/Reveal';
-import { Section } from '../ui/Section';
+import { Section, type SectionEntryProps } from '../ui/Section';
 
-export function Approach({ index }: { index: string }) {
+export function Approach({ index, tone }: SectionEntryProps) {
   return (
     <Section
       id="approach"
       index={index}
+      tone={tone}
       eyebrow="Engineering approach"
       title="How I *build* software"
       description="Principles I work by and keep getting better at — the habits behind the code."
@@ -15,7 +16,9 @@ export function Approach({ index }: { index: string }) {
         {principles.map(({ title, description, icon: Icon }, i) => (
           <li key={title} className="bg-bg">
             <Reveal delay={(i % 4) * 0.05} className="h-full p-6 transition-colors duration-200 hover:bg-surface">
-              <Icon aria-hidden="true" className="mb-4 size-5 text-accent-soft" />
+              <span className="mb-4 grid size-11 place-items-center rounded-full bg-band-sand">
+                <Icon aria-hidden="true" className="size-5 text-accent-soft" />
+              </span>
               <h3 className="font-bold">{title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted">{description}</p>
             </Reveal>

@@ -6,7 +6,7 @@ import { profile } from '../../data/profile';
  * Until then it shows only in development, dashed and inert, so production never has a dead link.
  */
 export function ResumeButton({ className = '' }: { className?: string }) {
-  const base = `inline-flex h-12 items-center justify-center gap-2 rounded-lg px-5 text-[0.95rem] font-medium ${className}`;
+  const base = `inline-flex h-12 items-center justify-center gap-2 rounded-full px-3 font-display text-[0.85rem] font-bold tracking-[0.03em] ${className}`;
 
   if (!profile.resumeUrl) {
     if (!import.meta.env.DEV) return null;
@@ -25,7 +25,7 @@ export function ResumeButton({ className = '' }: { className?: string }) {
     <a
       href={profile.resumeUrl}
       download={`${profile.name}-CV.pdf`}
-      className={`group ${base} text-ink transition-colors duration-200 hover:bg-surface-2 hover:text-accent-soft`}
+      className={`group ${base} text-ink transition-colors duration-200 underline-offset-4 hover:text-accent-soft hover:underline`}
     >
       <Download aria-hidden="true" className="size-4 transition-transform duration-200 group-hover:translate-y-0.5" />
       Download CV
