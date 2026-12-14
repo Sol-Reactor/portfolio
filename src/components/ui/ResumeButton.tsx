@@ -6,7 +6,7 @@ import { profile } from '../../data/profile';
  * Until then it shows only in development, dashed and inert, so production never has a dead link.
  */
 export function ResumeButton({ className = '' }: { className?: string }) {
-  const base = `inline-flex h-12 items-center justify-center gap-2 rounded-full px-5 font-display text-[0.9rem] font-bold tracking-[0.03em] ${className}`;
+  const base = `inline-flex h-12 items-center justify-center gap-2 rounded-full px-3 font-display text-[0.85rem] font-bold tracking-[0.03em] ${className}`;
 
   if (!profile.resumeUrl) {
     if (!import.meta.env.DEV) return null;

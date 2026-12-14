@@ -140,7 +140,7 @@ export const projects: Project[] = [
   {
     slug: 'sola-portfolio',
     category: 'Personal website',
-    image: { src: '/projects/portfolio.webp', alt: "This portfolio's dark hero section with the name Solomon, a typed role, call-to-action buttons and a portrait", width: 1200, height: 601 },
+    image: { src: '/projects/portfolio.webp', alt: "This portfolio's cream and gold hero section with the name Solomon, a handwritten role line, call-to-action buttons and a portrait", width: 1200, height: 601 },
     name: 'SOL — Developer Portfolio',
     summary: 'This site: a fast, accessible, content-driven portfolio built with React, TypeScript and Tailwind CSS.',
     problem:

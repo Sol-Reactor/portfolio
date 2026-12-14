@@ -16,7 +16,7 @@ interface ButtonLinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
 /** Link styled as a gold pill button (Montserrat bold). External URLs open in a new tab automatically. */
 export function ButtonLink({ variant = 'primary', size = 'md', className = '', href = '', children, ...rest }: ButtonLinkProps) {
   const external = /^https?:\/\//.test(href);
-  const sizing = size === 'sm' ? 'h-10 px-5 text-[0.8rem]' : 'h-12 px-7 text-[0.9rem]';
+  const sizing = size === 'sm' ? 'h-10 px-5 text-[0.8rem]' : 'h-12 px-6 text-[0.85rem]';
   return (
     <a
       href={href}
