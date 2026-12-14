@@ -25,8 +25,11 @@ const sections = [
   { id: 'contact', Component: Contact },
 ];
 
-/** Background bands cycle so neighbouring sections read as separate strips (cream, sand, sage). */
-const tones: SectionTone[] = ['sand', 'plain', 'sage', 'plain'];
+/**
+ * Background bands follow the design reference: after the hero, cream, then sand, cream and sage, so
+ * neighbouring sections read as separate strips.
+ */
+const tones: SectionTone[] = ['plain', 'sand', 'plain', 'sage'];
 
 export function App() {
   return (

@@ -7,7 +7,7 @@ import { SocialLinks } from '../ui/SocialLinks';
 
 export function Footer() {
   return (
-    <footer className="border-t border-line bg-band-sand">
+    <footer className="border-t border-line bg-band-footer">
       <Container className="grid gap-10 py-12 md:grid-cols-[1.4fr_1fr_auto] md:items-start">
         <div>
           <a href="#home" className="inline-flex items-center gap-2.5 font-script text-[1.7rem] leading-none text-heading-em">

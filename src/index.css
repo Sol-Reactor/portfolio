@@ -65,11 +65,13 @@
  */
 @theme {
   --color-bg: #fdf8f3;
+  /* Background fills taken from the design reference: page, cards, circles, bands and footer. */
   --color-surface: #fffdfa;
-  --color-surface-2: #f5efe5;
+  --color-surface-2: #f5ecdf;
   /* Section bands, alternating with the page colour. */
   --color-band-sand: #f5efe5;
   --color-band-sage: #e5e9e6;
+  --color-band-footer: #f5f0e8;
   --color-line: #ece2d3;
   --color-line-strong: #d9cab3;
   --color-ink: #2b2620;
@@ -131,6 +133,7 @@
   --color-surface-2: #2a231c;
   --color-band-sand: #1e1914;
   --color-band-sage: #1b201c;
+  --color-band-footer: #1c1713;
   --color-line: #362d24;
   --color-line-strong: #54473a;
   --color-ink: #f3ece2;
