@@ -64,7 +64,12 @@ The About terminal stays dark in both themes, in warm espresso tones with a gold
   secondary is a gold outline. Tags, filter chips and category labels are pills too.
 - **Section bands:** `App` cycles `tone` through sand, plain, sage, plain so neighbouring sections read as separate
   strips without border lines. The footer sits on sand.
-- **Icon badges:** round `surface-2` or `band-sand` circles behind icons (hero stack, orbit tools, Approach).
+- **Icon badges:** round `surface-2` or `band-sand` circles behind icons (hero tool row, Approach).
+- **Hero portrait:** from `lg` up, `HeroBackdrop` fills the right 45% of the hero (max 680px), top to bottom, and
+  fades into the page on its left and bottom edges, like the reference. Below `lg`, `HeroPhoto` shows it under the
+  text with an oval fade. The photo is greyscale with `sepia(0.15)` and `mix-blend-multiply` in the light theme, so
+  its light backdrop reads as cream (the hero paints `bg-bg` for the blend); the dark theme drops the blend and dims
+  it slightly. The core stack and four extra tools share one icon row under the buttons.
 
 ## Motion
 
