@@ -10,12 +10,12 @@ const inView = { initial: 'hidden', whileInView: 'show', viewport: { once: true,
 const stagger = (each: number) => ({ hidden: {}, show: { transition: { staggerChildren: each } } });
 
 const fromRight = {
-  hidden: { opacity: 0, x: 24 },
+  hidden: { opacity: 0, x: 12 },
   show: { opacity: 1, x: 0, transition: { duration: 0.5, ease } },
 };
 
 export function About({ index, tone }: SectionEntryProps) {
-  // Which focus row is open: hover on desktop, tap or keyboard focus elsewhere.
+  // Only activation toggles a row. A touch can also synthesize mouse and focus events.
   const [open, setOpen] = useState<string | null>(null);
 
   return (
@@ -29,7 +29,7 @@ export function About({ index, tone }: SectionEntryProps) {
           </m.h3>
           <m.ul
             variants={stagger(0.1)}
-            onMouseLeave={() => setOpen(null)}
+            onKeyDown={(event) => { if (event.key === 'Escape') setOpen(null); }}
             className="divide-y divide-line rounded-xl border border-line bg-surface shadow-[0_2px_10px_-4px_rgb(var(--tint)/0.2)]"
           >
             {focusAreas.map(({ label, description, icon: Icon }) => {
@@ -41,11 +41,9 @@ export function About({ index, tone }: SectionEntryProps) {
                     type="button"
                     aria-expanded={isOpen}
                     aria-controls={panelId}
-                    onMouseEnter={() => setOpen(label)}
-                    onFocus={() => setOpen(label)}
                     onClick={() => setOpen(isOpen ? null : label)}
                     className={`group flex w-full cursor-pointer items-center gap-4 px-5 py-4 text-left transition-colors duration-200 ${
-                      isOpen ? 'bg-surface-2' : ''
+                      isOpen ? 'bg-surface-2' : 'hover:bg-surface-2'
                     }`}
                   >
                     <m.span

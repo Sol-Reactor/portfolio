@@ -1,3 +1,5 @@
+import { useLayoutEffect } from 'react';
+import { NameIntro } from './components/layout/NameIntro';
 import { domMax, LazyMotion, MotionConfig } from 'framer-motion';
 import { Footer } from './components/layout/Footer';
 import { Navbar } from './components/layout/Navbar';
@@ -32,6 +34,22 @@ const sections = [
 const tones: SectionTone[] = ['plain', 'sand', 'plain', 'sage'];
 
 export function App() {
+  // Native fragment scrolling can run before the client-rendered sections exist.
+  useLayoutEffect(() => {
+    const hash = location.hash;
+    const section = document.getElementById(hash.slice(1));
+    if (!section?.matches('main, section')) return;
+
+    const align = () => section.scrollIntoView({ behavior: 'instant' });
+    align();
+    const initialY = window.scrollY;
+    let cancelled = false;
+    void document.fonts.ready.then(() => {
+      if (!cancelled && location.hash === hash && window.scrollY === initialY) align();
+    });
+    return () => { cancelled = true; };
+  }, []);
+
   return (
     // LazyMotion + `m` components. domMax adds layout animations (sliding nav and filter pills, grid reflow).
     <LazyMotion features={domMax} strict>
@@ -42,6 +60,7 @@ export function App() {
         >
           Skip to content
         </a>
+        <NameIntro />
         <Navbar />
         <SideRails />
         <main id="main" tabIndex={-1} className="outline-none">

@@ -2,6 +2,7 @@ import type { Project } from '../types';
 
 const prqmsHome = {
   src: '/projects/prqms-home.png',
+  thumbnail: '/projects/prqms-card.webp',
   alt: 'Phone repair shop homepage with appointment booking and a repair tracking link',
   width: 1876,
   height: 823,
@@ -29,9 +30,9 @@ export const projects: Project[] = [
     ],
     name: 'PRQMS — Phone Repair Queue & Stock System',
     summary:
-      'A repair queue and stock system I built for a real phone repair shop: customers book appointments, get an email when their phone is ready, and can check its status on the web or a Telegram bot.',
+      'I replaced a phone shop’s handwritten queue with online booking, stock tracking and repair updates by email, web and Telegram.',
     problem:
-      'Many customers brought their phones to the same small repair shop, and requests were tracked by hand, so keeping the order of who came first, telling customers when their phone was ready and keeping track of stock all depended on the owner, and customers had to come in or call to ask.',
+      'The shop owner tracked repairs and stock by hand. Customers had to call or visit to find out whether their phones were ready.',
     contribution:
       'Spotted the problem by observing the shop, proposed the system to the owner, and built it alone, end to end: the PostgreSQL schema with Prisma, a typed Express.js API and the React and TypeScript interface. Delivered it to the client, who uses it in the business today.',
     decisions: [

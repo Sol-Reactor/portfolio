@@ -1,4 +1,4 @@
-import { AnimatePresence, m, useInView, useReducedMotion } from 'framer-motion';
+import { m, useInView, useReducedMotion } from 'framer-motion';
 import { ArrowRight, CheckCircle2, Pause, Play, RotateCcw, SkipForward, SquareTerminal } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { aboutTerminal as convo } from '../../data/aboutTerminal';
@@ -75,8 +75,10 @@ export function InteractiveAboutTerminal() {
   // Follow new text inside the terminal only (never the page), unless the visitor scrolled up to reread.
   useEffect(() => {
     const body = bodyRef.current;
-    if (body && stickToBottom.current) body.scrollTop = body.scrollHeight;
-  }, [view.step, view.chars]);
+    if (!body) return;
+    if (reduce) body.scrollTop = 0;
+    else if (stickToBottom.current) body.scrollTop = body.scrollHeight;
+  }, [view.step, view.chars, reduce]);
 
   const onBodyScroll = () => {
     const b = bodyRef.current;
@@ -100,7 +102,6 @@ export function InteractiveAboutTerminal() {
     if (i === view.step) return steps[i]!.text.slice(0, view.chars);
     return '';
   };
-  const showPanel = view.step >= 1;
   // The cursor sits on the most recent line while waiting between lines.
   const cursorAt = done ? -1 : view.chars === 0 && view.step > 0 ? view.step - 1 : view.step;
 
@@ -126,96 +127,92 @@ export function InteractiveAboutTerminal() {
         {cursorAt === 0 && <Cursor />}
       </p>
 
-      <AnimatePresence>
-        {showPanel && (
-          <m.div
-            initial={{ opacity: 0, y: 12, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: 0.45, ease }}
-            className="overflow-hidden rounded-xl border border-[#3a3128] bg-[#1a1612] font-mono shadow-[0_18px_40px_-20px_rgb(0_0_0/0.55)]"
-          >
-            {/* Header: window dots, label and controls. */}
-            <div className="flex items-center gap-3 border-b border-[#3a3128] bg-[#221c17] px-3 py-1.5 sm:px-4">
-              <div aria-hidden="true" className="flex gap-1.5">
-                <span className="size-2.5 rounded-full bg-[#ff5f57]/80" />
-                <span className="size-2.5 rounded-full bg-[#febc2e]/80" />
-                <span className="size-2.5 rounded-full bg-[#28c840]/80" />
-              </div>
-              <p className="flex min-w-0 flex-1 items-center gap-1.5 truncate text-xs text-[#a8a8a8]">
-                <SquareTerminal aria-hidden="true" className="size-3.5 shrink-0 text-[#e0bd72]" />
-                <span className="truncate">{convo.title}</span>
+      {/* Keep the frame mounted during the command and replay so the links never jump. */}
+      <div
+        className="overflow-hidden rounded-xl border border-[#3a3128] bg-[#1a1612] font-mono shadow-[0_18px_40px_-20px_rgb(0_0_0/0.55)]"
+      >
+        {/* Header: window dots, label and controls. */}
+        <div className="flex h-11 items-center gap-3 border-b border-[#3a3128] bg-[#221c17] px-3 py-1.5 sm:px-4">
+          <div aria-hidden="true" className="flex gap-1.5">
+            <span className="size-2.5 rounded-full bg-[#ff5f57]/80" />
+            <span className="size-2.5 rounded-full bg-[#febc2e]/80" />
+            <span className="size-2.5 rounded-full bg-[#28c840]/80" />
+          </div>
+          <p className="flex min-w-0 flex-1 items-center gap-1.5 truncate text-xs text-[#a8a8a8]">
+            <SquareTerminal aria-hidden="true" className="size-3.5 shrink-0 text-[#e0bd72]" />
+            <span className="truncate">{convo.title}</span>
+          </p>
+          <div className="flex shrink-0 items-center gap-0.5">
+            {done ? (
+              !reduce && (
+                <button type="button" onClick={replay} className={controlBtn}>
+                  <RotateCcw aria-hidden="true" className="size-3.5" />
+                  <span>Replay</span>
+                  <span className="sr-only">conversation</span>
+                </button>
+              )
+            ) : (
+              <>
+                <button
+                  type="button"
+                  onClick={() => setPaused((p) => !p)}
+                  aria-label={paused ? 'Resume animation' : 'Pause animation'}
+                  title={paused ? 'Resume' : 'Pause'}
+                  className={controlBtn}
+                >
+                  {paused ? <Play aria-hidden="true" className="size-3.5" /> : <Pause aria-hidden="true" className="size-3.5" />}
+                </button>
+                <button type="button" onClick={skip} className={controlBtn}>
+                  <SkipForward aria-hidden="true" className="size-3.5" />
+                  <span className="hidden sm:inline">Skip animation</span>
+                  <span className="sm:hidden">Skip</span>
+                </button>
+              </>
+            )}
+          </div>
+        </div>
+
+        {/* Conversation */}
+        <div
+          ref={bodyRef}
+          onScroll={onBodyScroll}
+          role="region"
+          aria-label="About conversation"
+          tabIndex={0}
+          className="h-[24rem] space-y-4 overflow-y-auto px-4 py-5 text-[13px] leading-relaxed sm:h-[26rem] sm:px-5 sm:text-sm [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-[#3a3a3a]"
+        >
+          {steps.map((step, i) => {
+            if (i === 0 || i > view.step || (i === view.step && view.chars === 0 && !done)) return null;
+            const text = textOf(i);
+            return step.kind === 'question' ? (
+              <m.p key={i} aria-hidden="true" {...appear} className="break-words text-[#f0f0f0]">
+                <span className="mr-2 text-[#e0bd72]">{convo.asker}:</span>
+                {text}
+                {cursorAt === i && <Cursor />}
+              </m.p>
+            ) : (
+              <m.p key={i} aria-hidden="true" {...appear} className="border-l-2 border-[#e0bd72]/40 pl-3 break-words text-[#c8c8c8]">
+                <span className="mr-2 font-semibold text-[#f0f0f0]">{convo.answerer}:</span>
+                {text}
+                {cursorAt === i && <Cursor />}
+              </m.p>
+            );
+          })}
+
+          {done && (
+            <m.div aria-hidden="true" {...appear} transition={{ duration: 0.4, ease, delay: reduce ? 0 : 0.1 }} className="space-y-2 pt-1">
+              <p className="text-[#f0f0f0]">
+                <span className="text-[#6cc785]">{convo.finalPrompt}</span>
+                <Cursor />
               </p>
-              <div className="flex shrink-0 items-center gap-0.5">
-                {done ? (
-                  !reduce && (
-                    <button type="button" onClick={replay} className={controlBtn}>
-                      <RotateCcw aria-hidden="true" className="size-3.5" />
-                      <span>Replay</span>
-                      <span className="sr-only">conversation</span>
-                    </button>
-                  )
-                ) : (
-                  <>
-                    <button
-                      type="button"
-                      onClick={() => setPaused((p) => !p)}
-                      aria-label={paused ? 'Resume animation' : 'Pause animation'}
-                      title={paused ? 'Resume' : 'Pause'}
-                      className={controlBtn}
-                    >
-                      {paused ? <Play aria-hidden="true" className="size-3.5" /> : <Pause aria-hidden="true" className="size-3.5" />}
-                    </button>
-                    <button type="button" onClick={skip} className={controlBtn}>
-                      <SkipForward aria-hidden="true" className="size-3.5" />
-                      <span className="hidden sm:inline">Skip animation</span>
-                      <span className="sm:hidden">Skip</span>
-                    </button>
-                  </>
-                )}
-              </div>
-            </div>
-
-            {/* Conversation */}
-            <div
-              ref={bodyRef}
-              onScroll={onBodyScroll}
-              aria-hidden="true"
-              className="h-[24rem] space-y-4 overflow-y-auto px-4 py-5 text-[13px] leading-relaxed sm:h-[26rem] sm:px-5 sm:text-sm [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-[#3a3a3a]"
-            >
-              {steps.map((step, i) => {
-                if (i === 0 || i > view.step || (i === view.step && view.chars === 0 && !done)) return null;
-                const text = textOf(i);
-                return step.kind === 'question' ? (
-                  <m.p key={i} {...appear} className="break-words text-[#f0f0f0]">
-                    <span className="mr-2 text-[#e0bd72]">{convo.asker}:</span>
-                    {text}
-                    {cursorAt === i && <Cursor />}
-                  </m.p>
-                ) : (
-                  <m.p key={i} {...appear} className="border-l-2 border-[#e0bd72]/40 pl-3 break-words text-[#c8c8c8]">
-                    <span className="mr-2 font-semibold text-[#f0f0f0]">{convo.answerer}:</span>
-                    {text}
-                    {cursorAt === i && <Cursor />}
-                  </m.p>
-                );
-              })}
-
-              {done && (
-                <m.div {...appear} transition={{ duration: 0.4, ease, delay: reduce ? 0 : 0.1 }} className="space-y-2 pt-1">
-                  <p className="text-[#f0f0f0]">
-                    <span className="text-[#6cc785]">{convo.finalPrompt}</span>
-                    <Cursor />
-                  </p>
-                  <p className="flex items-center gap-1.5 text-xs text-[#8fd19e]">
-                    <CheckCircle2 aria-hidden="true" className="size-3.5" />
-                    {convo.completion}
-                  </p>
-                </m.div>
-              )}
-            </div>
-          </m.div>
-        )}
-      </AnimatePresence>
+              <p className="flex items-center gap-1.5 text-xs text-[#8fd19e]">
+                <CheckCircle2 aria-hidden="true" className="size-3.5" />
+                {convo.completion}
+              </p>
+            </m.div>
+          )}
+        </div>
+      </div>
 
       {/* Navigation: always available, so skimmers never wait for the animation. */}
       <div className="mt-6 flex flex-wrap gap-3">

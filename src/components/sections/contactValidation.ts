@@ -12,7 +12,7 @@ export function validateContactField(field: ContactField, value: string): string
     case 'email':
       return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? '' : 'Please enter a valid email address, like name@example.com.';
     case 'subject':
-      return v.length > 120 ? 'Please keep the subject under 120 characters.' : '';
+      return v.length > 120 ? 'Please use 120 characters or fewer for the subject.' : '';
     case 'message':
       return v.length < 10 ? 'Please write a message of at least 10 characters.' : '';
   }

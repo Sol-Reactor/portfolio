@@ -1,6 +1,7 @@
 import { AnimatePresence, m } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useLayoutEffect, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { projects } from '../../data/projects';
 import { DevHint } from '../ui/DevHint';
 import { Section, type SectionEntryProps } from '../ui/Section';
@@ -30,9 +31,81 @@ function buildFilters(): string[] {
 }
 const filters = buildFilters();
 
+function currentStudy() {
+  return projects.find((p) => location.hash === `#project-${p.slug}`)?.slug ?? null;
+}
+
+function studyCard(slug: string) {
+  return document.querySelector<HTMLElement>(`[data-project="${CSS.escape(slug)}"]`);
+}
+
+// Capture the card and its native dialog in the same transition, even on history traversal.
+function transitionStudy(slug: string, change: () => void) {
+  const card = studyCard(slug);
+  if (!card || !document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    change();
+    return;
+  }
+  card.dataset.transitioning = 'true';
+  const transition = document.startViewTransition(change);
+  void transition.finished.finally(() => delete card.dataset.transitioning);
+}
+
 export function Projects({ index, tone }: SectionEntryProps) {
   const [active, setActive] = useState(ALL);
-  const [showAll, setShowAll] = useState(false);
+  const [study, setStudy] = useState(currentStudy);
+  const [showAll, setShowAll] = useState(() => projects.findIndex((p) => p.slug === study) >= INITIAL_COUNT);
+
+  // A shared URL has no previous grid position. Put its card behind the dialog.
+  useLayoutEffect(() => {
+    if (!study) return;
+    const trigger = studyCard(study)?.querySelector<HTMLElement>('[data-study-trigger]');
+    const entry = history.state as { study?: string; gridY?: number } | null;
+    if (entry?.study === study && entry.gridY !== undefined) {
+      window.scrollTo({ top: entry.gridY, behavior: 'instant' });
+    } else {
+      trigger?.scrollIntoView({ block: 'center', behavior: 'instant' });
+    }
+  }, [study]);
+
+  const select = (slug: string | null) => {
+    if (!slug && (history.state as { study?: string } | null)?.study === study) {
+      history.back();
+      return;
+    }
+    if (slug) history.pushState({ study: slug, gridY: window.scrollY }, '', `#project-${slug}`);
+    else history.replaceState(null, '', '#projects');
+    syncStudy();
+  };
+
+  function syncStudy() {
+    const next = currentStudy();
+    const target = next ?? study;
+    if (!target || next === study) return;
+    const card = studyCard(target);
+    const opener = card?.querySelector<HTMLElement>('[data-study-trigger]');
+    const gridY = window.scrollY;
+    transitionStudy(target, () => {
+      if (currentStudy() !== next) return;
+      if (next && !card?.contains(document.activeElement)) opener?.focus({ preventScroll: true });
+      flushSync(() => {
+        if (next && !card) {
+          setActive(ALL);
+          setShowAll(true);
+        }
+        setStudy(next);
+      });
+      if (!next) {
+        window.scrollTo({ top: gridY, behavior: 'instant' });
+        if (document.activeElement === document.body) opener?.focus({ preventScroll: true });
+      }
+    });
+  }
+
+  useEffect(() => {
+    window.addEventListener('hashchange', syncStudy);
+    return () => window.removeEventListener('hashchange', syncStudy);
+  });
 
   const matching = active === ALL ? projects : projects.filter((p) => p.stack.includes(active));
   const visible = showAll ? matching : matching.slice(0, INITIAL_COUNT);
@@ -44,7 +117,7 @@ export function Projects({ index, tone }: SectionEntryProps) {
       tone={tone}
       eyebrow="Projects"
       title="Featured *work*"
-      description="Real projects I designed and built end to end, starting with a system a real business uses. Open any case study for the problem, my role and the key engineering decisions."
+      description="Explore the problems I worked on, what I built and why I chose each approach."
     >
       {filters.length > 1 && (
         <div role="group" aria-label="Filter projects by technology" className="mb-12 flex flex-wrap gap-2">
@@ -60,7 +133,7 @@ export function Projects({ index, tone }: SectionEntryProps) {
                   setShowAll(false);
                 }}
                 className={`relative isolate h-10 cursor-pointer rounded-full px-5 text-sm font-semibold transition-colors duration-300 ${
-                  isActive ? 'text-white' : 'bg-surface text-muted hover:bg-accent/10 hover:text-accent-soft'
+                  isActive ? 'bg-accent text-white' : 'bg-surface text-muted hover:bg-accent/10 hover:text-accent-soft'
                 }`}
               >
                 {isActive && (
@@ -68,7 +141,7 @@ export function Projects({ index, tone }: SectionEntryProps) {
                     layoutId="project-filter"
                     aria-hidden="true"
                     transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                    className="absolute inset-0 -z-10 rounded-full bg-accent shadow-[0_6px_18px_-4px_rgb(var(--tint)/0.5)]"
+                    className="absolute inset-0 -z-10 rounded-full shadow-[0_6px_18px_-4px_rgb(var(--tint)/0.5)]"
                   />
                 )}
                 {f}
@@ -96,7 +169,7 @@ export function Projects({ index, tone }: SectionEntryProps) {
               transition={{ duration: 0.45, ease, delay: (i % 3) * 0.06 }}
               className="w-full sm:w-[calc((100%-2rem)/2)] lg:w-[calc((100%-4rem)/3)]"
             >
-              <ProjectCard project={project} />
+              <ProjectCard project={project} selected={study === project.slug} onSelect={select} />
             </m.li>
           ))}
         </AnimatePresence>
