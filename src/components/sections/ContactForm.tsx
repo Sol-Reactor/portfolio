@@ -1,6 +1,6 @@
 import { AnimatePresence, m } from 'framer-motion';
 import { AlertCircle, ArrowUp, Send } from 'lucide-react';
-import { useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { profile } from '../../data/profile';
 import { emptyContact as empty, validateContactField as validate, type ContactField as Field, type ContactValues as Values } from './contactValidation';
 
@@ -66,6 +66,16 @@ export function ContactForm() {
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
   const [status, setStatus] = useState<Status>('idle');
 
+  const resultRef = useRef<HTMLHeadingElement>(null);
+  const previousStatus = useRef<Status>('idle');
+  useEffect(() => {
+    if (status === 'sent' || status === 'handoff') resultRef.current?.focus();
+    if (status === 'idle' && ['sent', 'handoff'].includes(previousStatus.current)) {
+      formRef.current?.querySelector('input')?.focus();
+    }
+    previousStatus.current = status;
+  }, [status]);
+
   const set = (field: Field, value: string) => {
     setValues((v) => ({ ...v, [field]: value }));
     // Once a field has shown an error, re-check it as the visitor fixes it.
@@ -74,6 +84,7 @@ export function ContactForm() {
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (status === 'sending') return;
     const found = Object.fromEntries(fields.map((f) => [f.name, validate(f.name, values[f.name])])) as Record<Field, string>;
     setErrors(found);
     const firstInvalid = fields.find((f) => found[f.name]);
@@ -108,8 +119,8 @@ export function ContactForm() {
   };
 
   const inputClass = (field: Field) =>
-    `w-full rounded-[10px] border-[1.5px] bg-surface px-4 py-3.5 text-base text-ink shadow-sm transition-[border-color,box-shadow] duration-200 outline-none placeholder:text-muted/70 focus:ring-[3px] ${
-      errors[field] ? 'border-danger focus:ring-danger/20' : 'border-line hover:border-line-strong focus:border-accent-soft focus:ring-accent/20'
+    `w-full rounded-[10px] border-[1.5px] bg-surface px-4 py-3.5 text-base text-ink shadow-sm transition-[border-color,box-shadow] duration-200 outline-none placeholder:text-muted focus:ring-[3px] ${
+      errors[field] ? 'border-danger focus:ring-danger/20' : 'border-muted/75 hover:border-muted focus:border-accent-soft focus:ring-accent/20'
     }`;
 
   if (status === 'sent' || status === 'handoff') {
@@ -122,7 +133,7 @@ export function ContactForm() {
         className="flex h-full flex-col items-center justify-center gap-4 py-10 text-center"
       >
         <SuccessMark />
-        <h3 className="text-2xl font-bold">{sent ? 'Message sent' : 'Your email app should now be open'}</h3>
+        <h3 ref={resultRef} tabIndex={-1} className="text-2xl font-bold">{sent ? 'Message sent' : 'Your email app should now be open'}</h3>
         <p className="max-w-sm leading-relaxed text-muted">
           {sent ? (
             <>Thank you for reaching out. I read every message and will reply to the address you gave.</>
@@ -164,6 +175,7 @@ export function ContactForm() {
         <FieldShell key={f.name} id={`${id}-${f.name}`} label={f.label} optional={f.optional} error={errors[f.name]}>
           {f.multiline ? (
             <textarea
+              readOnly={sending}
               id={`${id}-${f.name}`}
               name={f.name}
               required
@@ -177,6 +189,7 @@ export function ContactForm() {
             />
           ) : (
             <input
+              readOnly={sending}
               id={`${id}-${f.name}`}
               name={f.name}
               type={f.type ?? 'text'}

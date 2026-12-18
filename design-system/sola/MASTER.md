@@ -71,11 +71,7 @@ The About terminal stays dark in both themes, in warm espresso tones with a gold
   neighbouring sections read as separate strips without border lines. The hero is plain cream with no glow; the
   footer sits on `band-footer`.
 - **Icon badges:** round `surface-2` or `band-sand` circles behind icons (hero tool row, Approach).
-- **Hero portrait:** from `lg` up, `HeroBackdrop` fills the right 45% of the hero (max 680px), top to bottom, and
-  fades into the page on its left and bottom edges, like the reference. Below `lg`, `HeroPhoto` shows it under the
-  text with an oval fade. The photo is greyscale with `sepia(0.15)` and `mix-blend-multiply` in the light theme, so
-  its light backdrop reads as cream (the hero paints `bg-bg` for the blend); the dark theme drops the blend and dims
-  it slightly. The core stack and four extra tools share one icon row under the buttons.
+- **Hero portrait:** Use the transparent portrait. On large screens, fit it below the header on the right without cropping the head. On smaller screens, use a circular crop beside the name. The core stack and four extra tools share one icon row under the buttons.
 
 ## Motion
 

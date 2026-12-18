@@ -1,4 +1,4 @@
-import type { Profile } from '../types';
+import type { Profile } from '../types/index.ts';
 
 /**
  * Your identity. Fields left as empty strings are hidden on the site, so
@@ -13,8 +13,9 @@ export const profile: Profile = {
   heroStack: ['React', 'TypeScript', 'Node.js', 'Spring Boot', 'PostgreSQL'],
   heroOrbit: ['Docker', 'Tailwind CSS', 'Next.js', 'Prisma'],
   intro:
-    "I focus on building reliable, scalable, and user-centered web applications — from React and TypeScript interfaces to Java Spring Boot and Node.js services.",
-  photo: '/me.webp',
+    "I build web apps for everyday work, from tracking phone repairs to helping clinics manage health clearances.",
+  photo: '/solomon-portrait.webp',
+  photoSmall: '/solomon-portrait-small.webp',
   email: 'solomonshmels@gmail.com',
   location: 'Bole, Addis Ababa, Ethiopia',
   socials: {

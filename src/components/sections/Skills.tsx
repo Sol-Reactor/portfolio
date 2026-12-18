@@ -1,4 +1,4 @@
-import { m } from 'framer-motion';
+import { m, useReducedMotion } from 'framer-motion';
 import { skillCategories } from '../../data/skills';
 import type { Skill, SkillCategory } from '../../types';
 import { Section, type SectionEntryProps } from '../ui/Section';
@@ -34,7 +34,7 @@ function RootNode({ title, description, icon: Icon }: Pick<SkillCategory, 'title
         <Icon aria-hidden="true" className="size-5" />
         {title}
       </h3>
-      <p className="mt-1.5 text-sm leading-relaxed text-white/85">{description}</p>
+      <p className="mt-1.5 text-sm leading-relaxed text-white">{description}</p>
     </m.div>
   );
 }
@@ -54,11 +54,12 @@ function SkillNode({ skill, delay }: { skill: Skill; delay: number }) {
 }
 
 function SkillTree({ title, description, icon, skills }: SkillCategory) {
+  const reduce = useReducedMotion();
   const n = skills.length;
   const nodeDelay = (i: number) => 0.75 + i * 0.09;
 
   return (
-    <m.article initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.35 }}>
+    <m.article initial={reduce ? 'show' : 'hidden'} whileInView="show" viewport={{ once: true, amount: 0.35 }}>
       {/* Wide screens: a top-down tree with every skill on one row. */}
       <div className="hidden flex-col items-center lg:flex">
         <RootNode title={title} description={description} icon={icon} />

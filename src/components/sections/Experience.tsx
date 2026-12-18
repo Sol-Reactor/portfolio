@@ -14,7 +14,7 @@ function Entry({ entry, index }: { entry: ExperienceEntry; index: number }) {
   const dates = entry.start ? [entry.start, current ? 'Present' : entry.end].filter(Boolean) : [];
   return (
     <m.li
-      initial={{ opacity: 0, x: 16 }}
+      initial={{ opacity: 0, x: 8 }}
       whileInView={{ opacity: 1, x: 0 }}
       viewport={{ once: true, amount: 0.3 }}
       transition={{ duration: 0.5, ease, delay: index * 0.05 }}
@@ -132,7 +132,7 @@ function EducationList({ entries }: { entries: EducationEntry[] }) {
       {entries.map((e, i) => (
         <m.li
           key={`${e.institution}-${e.degree}`}
-          initial={{ opacity: 0, x: 16 }}
+          initial={{ opacity: 0, x: 8 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.5, ease, delay: i * 0.05 }}
@@ -193,7 +193,7 @@ export function Experience({ index, tone }: SectionEntryProps) {
       tone={tone}
       eyebrow="Experience & Education"
       title="Where I've *worked* and studied"
-      description="An internship on a platform in real use, software built for a real business, and the degree I'm completing."
+      description="My work in healthcare, internal developer tools and small business software."
     >
       <Timeline entries={experience} />
 

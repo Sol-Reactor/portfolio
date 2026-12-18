@@ -16,6 +16,7 @@ export interface Profile {
   intro: string;
   /** Portrait shown in the hero, e.g. "/me.jpg" placed in /public. Empty shows a placeholder. */
   photo: string;
+  photoSmall?: string;
   /** Leave empty to hide. Never shown unless you set it. */
   email: string;
   location: string;
@@ -48,7 +49,7 @@ export interface Project {
     repo?: string;
     live?: string;
   };
-  image?: ProjectImage & { position?: 'left' };
+  image?: ProjectImage & { position?: 'left'; thumbnail?: string };
   caseStudyImages?: ProjectImage[];
 }
 

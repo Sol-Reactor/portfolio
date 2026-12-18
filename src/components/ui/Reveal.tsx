@@ -1,11 +1,11 @@
-import { m } from 'framer-motion';
+import { m, useReducedMotion } from 'framer-motion';
 import type { ReactNode } from 'react';
 
-/**
- * Fades content up once as it enters the viewport. Motion is skipped
- * automatically for reduced-motion users via <MotionConfig reducedMotion="user">.
- */
+/** MotionConfig suppresses transforms but still allows opacity animations. */
 export function Reveal({ children, delay = 0, className }: { children: ReactNode; delay?: number; className?: string }) {
+  const reduce = useReducedMotion();
+  if (reduce) return <div className={className}>{children}</div>;
+
   return (
     <m.div
       className={className}

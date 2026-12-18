@@ -1,4 +1,4 @@
-import type { EducationEntry } from '../types';
+import type { EducationEntry } from '../types/index.ts';
 
 /** Degrees and formal study, most recent first. Shown under the work timeline. */
 export const education: EducationEntry[] = [

@@ -1,8 +1,8 @@
 import { defineConfig, loadEnv, type HtmlTagDescriptor, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
-import { education } from './src/data/education';
-import { profile } from './src/data/profile';
+import { education } from './src/data/education.ts';
+import { profile } from './src/data/profile.ts';
 
 /**
  * The public address, for link previews, the canonical URL and the sitemap.

@@ -15,28 +15,15 @@ export const aboutTerminal: TerminalConversation = {
   entries: [
     {
       question: 'Who are you?',
-      answer:
-        'I am a software engineering student at Mekelle University, passionate about building useful software and continuously improving my engineering skills.',
+      answer: 'I’m Solomon, a full-stack developer at Musod Med and a software engineering student at Mekelle University.',
     },
     {
-      question: 'What do you build?',
-      answer:
-        'I build full-stack web applications, working across modern frontend technologies, backend systems, APIs, and databases.',
+      question: 'How do you start a project?',
+      answer: 'I watch how people work. At a repair shop, I saw the owner juggling a handwritten queue and customer calls. I built a way for customers to check repair status on the web or Telegram.',
     },
     {
-      question: 'What technologies do you work with?',
-      answer:
-        'I work with React, Next.js, TypeScript, JavaScript, and Java Spring Boot, and I continue exploring technologies that help me build reliable applications.',
-    },
-    {
-      question: 'What kind of engineer do you want to become?',
-      answer:
-        'I want to become an engineer who understands not only how to write code, but also how to design systems, make good architectural decisions, and solve problems thoughtfully.',
-    },
-    {
-      question: 'What are you working toward?',
-      answer:
-        'I am focused on building meaningful projects, strengthening my software engineering fundamentals, and growing into more advanced engineering work.',
+      question: 'What do you work with?',
+      answer: 'I use React and TypeScript for interfaces, Node.js or Spring Boot for APIs, and PostgreSQL for data.',
     },
   ],
 };

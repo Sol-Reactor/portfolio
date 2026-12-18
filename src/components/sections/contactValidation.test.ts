@@ -17,6 +17,7 @@ describe('contact form validation', () => {
 
   it('treats the subject as optional but bounded', () => {
     expect(validate('subject', '')).toBe('');
+    expect(validate('subject', 'x'.repeat(120))).toBe('');
     expect(validate('subject', 'x'.repeat(121))).not.toBe('');
   });
 

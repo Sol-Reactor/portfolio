@@ -75,7 +75,7 @@ export function Navbar() {
 
           <div className="flex items-center gap-1.5">
             <ThemeToggle />
-            <ButtonLink href="#contact" size="sm" className="hidden sm:inline-flex">
+            <ButtonLink href="#contact" size="sm" className="max-sm:hidden whitespace-nowrap">
               Let's Talk
             </ButtonLink>
             <button
@@ -170,7 +170,7 @@ function MobileDrawer({
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{ duration: 0.35, ease }}
-            className="fixed inset-y-0 right-0 z-50 flex w-[min(20rem,86vw)] flex-col border-l border-line bg-surface px-5 pt-4 pb-6 shadow-2xl lg:hidden"
+            className="fixed inset-y-0 right-0 z-50 flex w-[min(20rem,86vw)] flex-col overflow-y-auto overscroll-contain border-l border-line bg-surface px-5 pt-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] [&>*]:shrink-0 shadow-2xl lg:hidden"
           >
             <div className="flex items-center justify-between">
               <span className="flex items-center gap-2.5 font-script text-2xl leading-none text-heading-em">
