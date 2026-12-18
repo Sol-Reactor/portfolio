@@ -271,7 +271,13 @@ html:has(.case-study[open]) {
     position: absolute;
     inset: 0;
     background: var(--color-bg);
-    animation: intro-unveil 310ms 560ms ease-in-out both;
+    animation: intro-unveil 350ms calc(var(--intro-exit) + 60ms) ease-in-out both;
+  }
+
+  .intro-message {
+    animation:
+      intro-letter 360ms 450ms ease-out backwards,
+      intro-unveil 200ms calc(var(--intro-exit) - 200ms) ease-in forwards;
   }
 
   #root:has(.name-intro) #hero-heading {

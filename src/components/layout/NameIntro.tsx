@@ -1,8 +1,10 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { profile } from '../../data/profile';
 
 const seenKey = 'sol.nameIntro';
 const reducedMotion = '(prefers-reduced-motion: reduce)';
+const exitAt = 3400;
+const flightDuration = 450;
 
 function shouldPlay() {
   if (location.hash || window.scrollY || matchMedia(reducedMotion).matches) return false;
@@ -46,11 +48,11 @@ export function NameIntro() {
           { transform: 'none' },
           { transform: `translate(${to.left - from.left}px, ${to.top - from.top}px) scale(${scale})` },
         ],
-        { duration: 400, easing: 'cubic-bezier(.76,0,.18,1)', fill: 'forwards' },
+        { duration: flightDuration, easing: 'cubic-bezier(.76,0,.18,1)', fill: 'forwards' },
       );
       flight.onfinish = finish;
-    }, 500);
-    const fallback = window.setTimeout(finish, 1150);
+    }, exitAt);
+    const fallback = window.setTimeout(finish, exitAt + flightDuration + 250);
     return () => {
       window.clearTimeout(move);
       window.clearTimeout(fallback);
@@ -61,7 +63,11 @@ export function NameIntro() {
 
   if (!playing) return null;
   return (
-    <div aria-hidden="true" className="name-intro pointer-events-none fixed inset-0 z-[70] grid place-items-center">
+    <div
+      aria-hidden="true"
+      className="name-intro pointer-events-none fixed inset-0 z-[70] flex flex-col items-center justify-center gap-[clamp(1.5rem,5vw,4rem)] px-5"
+      style={{ '--intro-exit': `${exitAt}ms` } as CSSProperties}
+    >
       <div ref={word} className="relative origin-top-left font-display text-[clamp(2rem,15vw,9rem)] leading-[0.95] font-bold tracking-[-0.035em] text-heading">
         {[...profile.name].map((letter, index) => (
           <span key={index} className="intro-letter inline-block" style={{ animationDelay: `${index * 30}ms` }}>
@@ -73,6 +79,9 @@ export function NameIntro() {
           <path d="M6 26Q150 2 321 10T375 20" stroke="currentColor" strokeWidth="3" strokeLinecap="round" pathLength="1" />
         </svg>
       </div>
+      <p className="intro-message relative max-w-[34ch] text-center text-[clamp(1rem,2vw,1.5rem)] leading-snug font-medium text-balance text-ink">
+        I build web apps that help teams <span className="font-semibold text-accent-soft">cut down on paperwork.</span>
+      </p>
     </div>
   );
 }
