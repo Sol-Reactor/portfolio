@@ -275,9 +275,7 @@ html:has(.case-study[open]) {
   }
 
   .intro-message {
-    animation:
-      intro-letter 360ms 450ms ease-out backwards,
-      intro-unveil 200ms calc(var(--intro-exit) - 200ms) ease-in forwards;
+    animation: intro-unveil 200ms calc(var(--intro-exit) - 200ms) ease-in forwards;
   }
 
   #root:has(.name-intro) #hero-heading {
@@ -285,21 +283,25 @@ html:has(.case-study[open]) {
   }
 
   .intro-letter {
-    animation: intro-letter 300ms cubic-bezier(.22, 1, .36, 1) both;
+    animation: intro-letter 360ms cubic-bezier(.22, .75, .36, 1) both;
+  }
+
+  .intro-word {
+    animation: intro-letter 300ms ease-out both;
   }
 
   .intro-period {
-    animation: intro-period 260ms 240ms both;
+    animation: intro-period 360ms both;
   }
 
   .name-intro path {
     stroke-dasharray: 1;
-    animation: intro-stroke 365ms 175ms ease-in-out both;
+    animation: intro-stroke 650ms ease-in-out both;
   }
 }
 
 @keyframes intro-letter {
-  from { opacity: 0; transform: translateY(.45em) rotate(5deg); }
+  from { opacity: 0; transform: translateY(.35em); }
   to { opacity: 1; transform: none; }
 }
 @keyframes intro-period {
